@@ -76,6 +76,12 @@
                     <i class="fas fa-fw fa-file"></i>
                     <span>Portfolio</span></a>
             </li>
+                <!-- Nav Item - Tables -->
+            <li class="nav-item {{ request()->is('education*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('education.index') }}">
+                    <i class="fas fa-fw fa-graduation-cap"></i>
+                    <span>Education</span></a>
+            </li>
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">

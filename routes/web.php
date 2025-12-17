@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\EducationController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortfolioController;
@@ -30,6 +31,17 @@ Route::prefix('experience')->as('experience.')->controller(ExperienceController:
     Route::put('/{experience}', 'update')->name('update');
     Route::delete('/{experience}', 'destroy')->name('destroy');
 });
+
+Route::prefix('education')->as('education.')->controller(EducationController::class)->middleware('auth')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/', 'store')->name('store');
+    Route::get('/{education}', 'show')->name('show');
+    Route::get('/{education}/edit', 'edit')->name('edit');
+    Route::put('/{education}', 'update')->name('update');
+    Route::delete('/{education}', 'destroy')->name('destroy');
+});
+
 
 Route::prefix('portfolio')->as('portfolio.')->controller(PortfolioController::class)->middleware('auth')->group(function () {
     Route::get('/', 'index')->name('index');

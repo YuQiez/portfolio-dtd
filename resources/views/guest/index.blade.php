@@ -47,13 +47,13 @@
                             <div class="col-md-6">
                                 <div class="skills">
                                     <div class="skill-name">
-                                        <p>Design</p><p>{{ $about->skill1 }}%</p>
+                                        <p>HTML</p><p>{{ $about->skill1 }}%</p>
                                     </div>
                                     <div class="progress">
                                         <div class="progress-bar" role="progressbar" aria-valuenow="{{ $about->skill1 }}" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <div class="skill-name">
-                                        <p>SEO</p><p>{{ $about->skill2 }}%</p>
+                                        <p>LARAVEL</p><p>{{ $about->skill2 }}%</p>
                                     </div>
                                     <div class="progress">
                                         <div class="progress-bar" role="progressbar" aria-valuenow="{{ $about->skill2 }}" aria-valuemin="0" aria-valuemax="100"></div>
@@ -63,13 +63,13 @@
                             <div class="col-md-6">
                                 <div class="skills">
                                     <div class="skill-name">
-                                        <p>Development</p><p>{{ $about->skill3 }}%</p>
+                                        <p>JavaScript</p><p>{{ $about->skill3 }}%</p>
                                     </div>
                                     <div class="progress">
                                         <div class="progress-bar" role="progressbar" aria-valuenow="{{ $about->skill3 }}" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <div class="skill-name">
-                                        <p>Marketing</p><p>{{ $about->skill4 }}%</p>
+                                        <p>C++</p><p>{{ $about->skill4 }}%</p>
                                     </div>
                                     <div class="progress">
                                         <div class="progress-bar" role="progressbar" aria-valuenow="{{ $about->skill4 }}" aria-valuemin="0" aria-valuemax="100"></div>
@@ -88,34 +88,17 @@
                             <h2>Education</h2>
                         </div>
                         <div class="row align-items-center">
+                            @foreach ($educations as $education)
                             <div class="col-md-6">
                                 <div class="edu-col">
-                                    <span>01-Jan-2020 <i>to</i> 31-Dec-2050</span>
-                                    <h3>Master Degree</h3>
-                                    <p>Lorem ipsum dolor sit amet elit suscipit orci. Donec molestie velit id libero.</p>
+                                    <span>{{ $education->date }}</span>
+                                    <h3>{{ $education->name }}</h3>
+                                    <p>{{ $education->description }}</p>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="edu-col">
-                                    <span>01-Jan-2020 <i>to</i> 31-Dec-2050</span>
-                                    <h3>Bachelor Degree</h3>
-                                    <p>Lorem ipsum dolor sit amet elit suscipit orci. Donec molestie velit id libero.</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="edu-col">
-                                    <span>01-Jan-2020 <i>to</i> 31-Dec-2050</span>
-                                    <h3>Associate Degree</h3>
-                                    <p>Lorem ipsum dolor sit amet elit suscipit orci. Donec molestie velit id libero.</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="edu-col">
-                                    <span>01-Jan-2020 <i>to</i> 31-Dec-2050</span>
-                                    <h3>High School</h3>
-                                    <p>Lorem ipsum dolor sit amet elit suscipit orci. Donec molestie velit id libero.</p>
-                                </div>
-                            </div>
+                            @endforeach
+
+                            
                         </div>
                     </div>
                 </div>
@@ -178,76 +161,26 @@
                                     <li data-filter="*" class="filter-active">All</li>
                                     <li data-filter=".web-des">Design</li>
                                     <li data-filter=".web-dev">Development</li>
-                                    <li data-filter=".dig-mar">Marketing</li>
+                                    <li data-filter=".others">Others</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="row portfolio-container">
-                            <div class="col-lg-4 col-md-6 portfolio-item web-des">
+                          @foreach ($portfolios as $portfolio)
+                           <div class="col-lg-4 col-md-6 portfolio-item {{ $portfolio->type }}">
                                 <div class="portfolio-wrap">
                                     <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-1.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-1.jpg') }}" data-lightbox="portfolio" data-title="Project Name" class="link-preview" title="Preview"><i class="fa fa-eye"></i></a>
+                                        <img src="{{ asset('images/portfolio/'.$portfolio->image) }}" class="img-fluid" alt="">
+                                        <a href="{{ asset('images/portfolio/'.$portfolio->image) }}" data-lightbox="portfolio" data-title="{{ $portfolio->name }}" class="link-preview" title="Preview"><i class="fa fa-eye"></i></a>
                                         <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Web Design</span></a>
+                                        <a class="portfolio-title" href="#">{{ $portfolio->name }} <span>{{ $portfolio->type }}</span></a>
                                     </figure>
                                 </div>
                             </div>
+                          
+                          @endforeach
 
-                            <div class="col-lg-4 col-md-6 portfolio-item web-des">
-                                <div class="portfolio-wrap">
-                                    <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-2.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-2.jpg') }}" class="link-preview" data-lightbox="portfolio" data-title="Project Name" title="Preview"><i class="fa fa-eye"></i></a>
-                                        <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Web Design</span></a>
-                                    </figure>
-                                </div>
-                            </div>
 
-                            <div class="col-lg-4 col-md-6 portfolio-item web-dev">
-                                <div class="portfolio-wrap">
-                                    <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-3.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-3.jpg') }}" class="link-preview" data-lightbox="portfolio" data-title="Project Name" title="Preview"><i class="fa fa-eye"></i></a>
-                                        <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Web Development</span></a>
-                                    </figure>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 col-md-6 portfolio-item web-dev">
-                                <div class="portfolio-wrap">
-                                    <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-4.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-4.jpg') }}" class="link-preview" data-lightbox="portfolio" data-title="Project Name" title="Preview"><i class="fa fa-eye"></i></a>
-                                        <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Web Development</span></a>
-                                    </figure>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 col-md-6 portfolio-item dig-mar">
-                                <div class="portfolio-wrap">
-                                    <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-5.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-5.jpg') }}" class="link-preview" data-lightbox="portfolio" data-title="Project Name" title="Preview"><i class="fa fa-eye"></i></a>
-                                        <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Digital Marketing</span></a>
-                                    </figure>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 col-md-6 portfolio-item dig-mar">
-                                <div class="portfolio-wrap">
-                                    <figure>
-                                        <img src="{{ asset('resume-2-master/img/portfolio-6.jpg') }}" class="img-fluid" alt="">
-                                        <a href="{{ asset('resume-2-master/img/portfolio-6.jpg') }}" class="link-preview" data-lightbox="portfolio" data-title="Project Name" title="Preview"><i class="fa fa-eye"></i></a>
-                                        <a href="#" class="link-details" title="More Details"><i class="fa fa-link"></i></a>
-                                        <a class="portfolio-title" href="#">Project Name <span>Digital Marketing</span></a>
-                                    </figure>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -261,41 +194,18 @@
                             <h2>Contact</h2>
                         </div>
                         <div class="row align-items-center">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="contact-info">
-                                    <p><i class="fa fa-user"></i>Michael Miller</p>
-                                    <p><i class="fa fa-tag"></i>Web Designer & Developer</p>
-                                    <p><i class="fa fa-envelope"></i><a href="mailto:info@example.com">info@example.com</a></p>
-                                    <p><i class="fa fa-phone"></i><a href="tel:+1234567890">+123-456-7890</a></p>
-                                    <p><i class="fa fa-map-marker"></i>123 Street, Los Angeles, CA, USA</p>
+                                    <p><i class="fa fa-user"></i>Syauqi Amran</p>
+                                    <p><i class="fa fa-tag"></i>Full Stack Developer</p>
+                                    <p><i class="fa fa-envelope"></i><a href="mailto:d20231106381@siswa.upsi.edu.my">d20231106381@siswa.upsi.edu.my</a></p>
+                                    <p><i class="fa fa-phone"></i><a href="tel:+601124234589">+601124234589</a></p>
+                                    <p><i class="fa fa-map-marker"></i>Tanjong Malim,Perak, Malaysia</p>
                                     <div class="social">
                                         <a class="btn" href=""><i class="fab fa-twitter"></i></a>
                                         <a class="btn" href=""><i class="fab fa-facebook-f"></i></a>
-                                        <a class="btn" href=""><i class="fab fa-linkedin-in"></i></a>
-                                        <a class="btn" href=""><i class="fab fa-instagram"></i></a>
                                         <a class="btn" href=""><i class="fab fa-youtube"></i></a>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form">
-                                    <form>
-                                        <div class="form-row">
-                                            <div class="form-group col-md-6">
-                                                <input type="text" class="form-control" placeholder="Your Name" />
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <input type="email" class="form-control" placeholder="Your Email" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" placeholder="Subject" />
-                                        </div>
-                                        <div class="form-group">
-                                            <textarea class="form-control" rows="5" placeholder="Message"></textarea>
-                                        </div>
-                                        <div><button class="btn" type="submit">Send Message</button></div>
-                                    </form>
                                 </div>
                             </div>
                         </div>

@@ -12,7 +12,8 @@ class EducationController extends Controller
      */
     public function index()
     {
-        //
+        $educations = Education::all();
+        return view("Admin.education", compact('educations'));
     }
 
     /**
@@ -28,7 +29,25 @@ class EducationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'date' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+
+        ]);
+
+        try {
+            Education::create([
+                'date' => $request->date,
+                'name' => $request->name,
+                'description' => $request->description,
+
+            ]);
+            return redirect()->route('education.index')->with('success', 'Education added successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'An error occurred while adding education: ' . $e->getMessage());
+        }
+
     }
 
     /**
@@ -52,7 +71,23 @@ class EducationController extends Controller
      */
     public function update(Request $request, Education $education)
     {
-        //
+        $this->validate($request, [
+            'date' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+
+        ]);
+        try {
+            Education::findOrFail($education->id)->update([
+                'date' => $request->date,
+                'name' => $request->name,
+                'description' => $request->description,
+
+            ]);
+            return redirect()->route('education.index')->with('success', 'Education updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'An error occurred while updating education: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -60,6 +95,7 @@ class EducationController extends Controller
      */
     public function destroy(Education $education)
     {
-        //
+        $education->delete();
+        return redirect()->route('education.index')->with('success', 'Education deleted successfully.');
     }
 }

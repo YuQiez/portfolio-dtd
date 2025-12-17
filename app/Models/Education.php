@@ -6,6 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Education extends Model
 {
-    protected $table = "educations";
+    protected $table = "education";
     protected $fillable = ["date", "name", "description"];
 }

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\About;
+use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Home;
+use App\Models\Portfolio;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -18,7 +20,9 @@ class HomeController extends Controller
         $experiences = Experience::all();
         $services = Service::all();
         $about = About::first();
-        return view('guest.index', compact('experiences','services','about'));
+        $educations = Education::all();
+        $portfolios = Portfolio::all();
+        return view('guest.index', compact('experiences','services','about', 'educations', 'portfolios'));
     }
 
     /**

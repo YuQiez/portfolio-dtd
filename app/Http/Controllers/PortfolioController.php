@@ -12,7 +12,8 @@ class PortfolioController extends Controller
      */
     public function index()
     {
-        return view('Admin.portfolio');
+        $portfolios = Portfolio::all();
+        return view('Admin.portfolio', compact('portfolios'));
     }
 
     /**
@@ -28,7 +29,29 @@ class PortfolioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'name' => 'required|string|max:255',
+            'type' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        try {
+            $data = [
+                'name' => $request->name,
+                'type' => $request->type,
+            ];
+
+            if ($request->hasFile('image')) {
+                $imageName = time().'.'.$request->image->extension();
+                $request->image->move(public_path('images/portfolio'), $imageName);
+                $data['image'] = $imageName;
+            }
+
+            Portfolio::create($data);
+            return redirect()->route('portfolio.index')->with('success', 'Portfolio added successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'An error occurred while adding portfolio: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -52,7 +75,29 @@ class PortfolioController extends Controller
      */
     public function update(Request $request, Portfolio $portfolio)
     {
-        //
+        $this->validate($request, [
+            'name' => 'required|string|max:255',
+            'type' => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        try {
+            $data = [
+                'name' => $request->name,
+                'type' => $request->type,
+            ];
+
+            if ($request->hasFile('image')) {
+                $imageName = time().'.'.$request->image->extension();
+                $request->image->move(public_path('images/portfolio'), $imageName);
+                $data['image'] = $imageName;
+            }
+
+            Portfolio::findOrFail($portfolio->id)->update($data);
+            return redirect()->route('portfolio.index')->with('success', 'Portfolio updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'An error occurred while updating portfolio: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -60,6 +105,7 @@ class PortfolioController extends Controller
      */
     public function destroy(Portfolio $portfolio)
     {
-        //
+        $portfolio->delete();
+        return redirect()->route('portfolio.index')->with('success', 'Portfolio deleted successfully.');
     }
 }
