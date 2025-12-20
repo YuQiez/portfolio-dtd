@@ -65,9 +65,8 @@
                     </nav>
                 </div>
                 <div class="sidebar-footer">
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/Asake_on_of" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.facebook.com/QiezMe" target="_blank"><i class="fab fa-facebook-f"></i></a>
                 </div>
             </div>
             @yield('content')

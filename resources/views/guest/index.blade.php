@@ -21,7 +21,7 @@
                 <div class="large-btn">
                     <div class="content-inner">
                         <a class="btn" href="#"><i class="fa fa-download"></i>Resume</a>
-                        <a class="btn" href="#"><i class="fa fa-hands-helping"></i>Hire Me</a>
+                        <a class="btn" href="#contact"><i class="fa fa-hands-helping"></i>Hire Me</a>
                     </div>
                 </div>
                 <!-- Large Button End -->
@@ -196,7 +196,7 @@
                         <div class="row align-items-center">
                             <div class="col-md-12">
                                 <div class="contact-info">
-                                    <p><i class="fa fa-user"></i>Syauqi Amran</p>
+                                    <p><i class="fa fa-user"></i>Amirul Syauqi Amran</p>
                                     <p><i class="fa fa-tag"></i>Full Stack Developer</p>
                                     <p><i class="fa fa-envelope"></i><a href="mailto:d20231106381@siswa.upsi.edu.my">d20231106381@siswa.upsi.edu.my</a></p>
                                     <p><i class="fa fa-phone"></i><a href="tel:+601124234589">+601124234589</a></p>
@@ -218,7 +218,7 @@
                     <div class="content-inner">
                         <div class="row align-items-center">
                             <div class="col-md-6">
-                                <p>&copy; Copyright <a href="https://htmlcodex.com">HTML Codex</a>. All Rights Reserved</p>
+                                <p>&copy; Copyright <a href="https://d20231106381.khoqiez.com">d20231106381.khoqiez.com</a>. All Rights Reserved</p>
                             </div>
                             <div class="col-md-6">
                                 <p>Powered by <a href="https://htmlcodex.com">HTML Codex</a></p>
