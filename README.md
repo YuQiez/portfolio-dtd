@@ -1,6 +1,6 @@
 # Portfolio Website
 
-This repository contains a personal portfolio web application built with **Laravel**.  
+This repository contains a personal portfolio web application built with **Laravel** for DTD3033 Individual Assignment.  
 It showcases projects, experience, education, and services with an admin panel for content management.
 
 ---
